@@ -1,9 +1,627 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>GALLERY</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+        }
+
+        h1,
+        h2,
+        h3,
+        h5 {
+            color: white;
+            text-align: right;
+            font-family: 'Open+Sans';
+            font-weight: 100;
+            transition: ease-in-out;
+        }
+
+        #title {
+            position: fixed;
+            top: 20px;
+            right: 40px;
+            font-size: 4em;
+        }
+
+        #artist {
+            position: fixed;
+            top: 100px;
+            right: 40px;
+            font-size: 2.5em;
+        }
+
+        #date {
+            position: fixed;
+            top: 160px;
+            right: 40px;
+        }
+
+        #description {
+            position: fixed;
+            top: 200px;
+            right: 40px;
+            width: 300px;
+        }
+
+        #link {
+            position: fixed;
+            top: 320px;
+            right: 40px;
+        }
+
+        #controls {
+            position: fixed;
+            left: 20px;
+            top: 0;
+            height: 100vh;
+            /* full screen height */
+
+            display: flex;
+            flex-direction: column;
+            /* stack vertically */
+            justify-content: space-evenly;
+            /* evenly spread */
+
+            color: white;
+            font-family: 'Open Sans';
+        }
+    </style>
+</head>
+
 <body>
 
-<h1>Gallery</h1>
-<p>CSC 535</p>
+    <h1 id='title'>Title</h1>
+    <h2 id='artist'>Artist</h2>
+    <h3 id='date'>Date</h3>
+    <h3 id='description'>Description</h3>
+    <h5 id='link'>Link</h5>
 
+    <div id="controls">
+        <label><input type="radio" name="gallery" value="animals" checked> Animals</label>
+        <label><input type="radio" name="gallery" value="architecture">Architecture</label>
+        <label><input type="radio" name="gallery" value="flowers">Flowers</label>
+        <label><input type="radio" name="gallery" value="forest">Forest</label>
+        <label><input type="radio" name="gallery" value="landscape">Landscape</label>
+        <label><input type="radio" name="gallery" value="people">People</label>
+        <label><input type="radio" name="gallery" value="sky"> Sky</label>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/objects/Reflector.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tween.js/18.6.4/tween.umd.js"></script>
+
+    <script>
+
+        let count = 1;
+        let isSpinning = false; // The wheel starts still
+
+        window.onload = () => {
+
+            // ==================== INITIAL SETUP ====================
+
+            // Renderer setup
+            const renderer = new THREE.WebGLRenderer(); // New renderer
+            renderer.setSize(window.innerWidth, window.innerHeight); // Make it size of the window
+            renderer.setAnimationLoop(animate); // Attach animation loop to run constantly
+            document.body.appendChild(renderer.domElement); // Adds Canvas to website
+
+            // Scene and camera setup
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000); // (field of view, aspect ratio, closes object we can see and furthest object)
+            camera.position.set(0, 0, 0); // Camera is placed at the center of the wheel
+            camera.lookAt(0, 0, -5); // Camera looks at the position of paintings
+
+            // Starting position is (0,0,0)
+            const startingPosition = new THREE.Object3D(); // Point in space, but other figure can be connected to it in group
+            scene.add(startingPosition);
+
+            // Creating Texture Loader
+            const textureLoader = new THREE.TextureLoader();
+
+            // ==================== CREATING GALLERY ====================
+
+            let currentCategory = "animals";
+
+            function buildGallery() {
+
+                startingPosition.rotation.x = 0;
+
+                // Clears old art, paintings and frames are connected to starting position
+                while (startingPosition.children.length > 0) { // Checks if any images are loaded
+                    startingPosition.remove(startingPosition.children[0]); // Removes images until nothing left
+                }
+
+                let currentPaintings = paintings[currentCategory];
+                count = currentPaintings.length;
+
+                // ==================== 'FERRIS WHEEL'-LIKE GALLERY ====================
+
+                //let count = paintings.flowers.length;
+                for (let i = 0; i < count; i++) {
+
+                    // Groups  connects art and framing together
+                    const group = new THREE.Object3D(); // Point in space, other figure can be connected to it in group
+                    group.rotation.x = (2 * Math.PI / count) * i; // roates so the rectangles are not on top of each other, angle calculated from the number of rectangles
+                    startingPosition.add(group); // Groups are attached to starting position
+
+                    // Creates framing for art
+                    const framing = new THREE.Mesh( // Combines geometry and material
+                        geometry = new THREE.BoxGeometry(3.3, 2.3, 0.09), // Dimension of the rectangular prism (width of the front, height, thickness)
+                        material = new THREE.MeshStandardMaterial({ color: 0x613613 }) // Fill for sides of rec. prism
+                    );
+                    framing.position.z = -5; // This pushes the frame rectangle further from us
+                    group.add(framing); // Adding framing to group
+
+                    // Creates art
+                    const artwork = textureLoader.load(currentPaintings[i].image); // Texture
+                    artwork.colorSpace = THREE.SRGBColorSpace;
+                    // Defines art box
+                    const art = new THREE.Mesh( // Combines geometry and material
+                        geometry = new THREE.BoxGeometry(3, 2, 0.1), // Dimension of the rectangular prism that is going to hold art (width of the front, height, thickness)
+                        material = new THREE.MeshStandardMaterial({ map: artwork }) // Fill for sides of rec. prism
+                    );
+                    art.position.z = -5; // This pushes the art rectangle further from us
+                    group.add(art); // Adding art to group
+
+                }
+            };
+
+            buildGallery();
+
+            // ==================== CREATING ARROWS ====================
+
+            // Makes arrow drawing to use for arrows
+            function makeArrowTexture() {
+                const canvas = document.createElement("canvas");
+                canvas.width = 128;
+                canvas.height = 128;
+
+                const ctx = canvas.getContext("2d");
+
+                ctx.fillStyle = "white";
+                ctx.strokeStyle = "black";
+                ctx.lineWidth = 6;
+
+                ctx.beginPath();
+
+                // triangle arrow
+                ctx.moveTo(64, 20);   // top
+                ctx.lineTo(20, 90);   // bottom left
+                ctx.lineTo(108, 90);  // bottom right
+
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                return new THREE.CanvasTexture(canvas);
+            }
+
+            // To make up and down arrows (textures)
+            const upTexture = makeArrowTexture();
+            const downTexture = upTexture.clone();
+            downTexture.center.set(0.5, 0.5);
+            downTexture.rotation = Math.PI; // rotate for arrow to point down
+            upTexture.colorSpace = THREE.SRGBColorSpace; // Keeps colors accurate
+            downTexture.colorSpace = THREE.SRGBColorSpace;
+
+            // Defines top arrow
+            const topArrow = new THREE.Mesh( // Combines geometry and material
+                geometry = new THREE.BoxGeometry(0.5, 0.5, 0.01), // Dimension of the rectangular prism that is going to hold art and two arrows (width of the front, height, thickness)
+                material = new THREE.MeshStandardMaterial({ map: upTexture }) // Fill for sides of rec. prism
+            );
+            scene.add(topArrow); // Adding small rectangle arrow to group
+            topArrow.position.set(2, 1, -4);
+
+            // Defines bottom arrow
+            const bottomArrow = new THREE.Mesh( // Combines geometry and material
+                geometry = new THREE.BoxGeometry(0.5, 0.5, 0.01), // Dimension of the rectangular prism that is going to hold art and two arrows (width of the front, height, thickness)
+                material = new THREE.MeshStandardMaterial({ map: downTexture }) // Fill for sides of rec. prism
+            );
+            scene.add(bottomArrow); // Adding small rectangle arrow to group        
+            bottomArrow.position.set(2, -1, -4);
+
+            // ==================== OTHER SETUP ====================
+
+            // Light setup
+            const light = new THREE.SpotLight(0xfff2cc, 2.0, 25.0, 0.6, 0.6); // color, brightness, how far the color reaches, beam width in radians, fading, how it fades )
+            light.position.set(0, 6, 6); // Centered, 6 units UP, and 6 units BEHIND the camera
+            light.target.position.set(0, 0, -5); // Shines at art
+            scene.add(light);
+            scene.add(light.target);
+
+            // Animation - runs constantly, see renderer setup
+            function animate() {
+                renderer.render(scene, camera); // Render the scene from the view of the camera
+                TWEEN.update();
+            }
+
+            // ==================== EVENT LISTENERS ====================
+
+            // Event listener for screen resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;   // Recalculate the ratio based on new window size
+                camera.updateProjectionMatrix();    // Update the camera
+                renderer.setSize(window.innerWidth, window.innerHeight); // Update renderer
+            })
+
+            // Defines what happens when arrow is clicked 
+            function rotate(aim) { 
+                // If already spinning, STOP and don't do anything else
+                if (isSpinning) return;
+
+                // If we aren't spinning, set it to true
+                isSpinning = true;
+
+                const changeInX = aim * (2 * Math.PI / count);
+
+                new TWEEN.Tween(startingPosition.rotation)
+                    .to({ x: startingPosition.rotation.x + changeInX }, 2000)
+                    .easing(TWEEN.Easing.Back.InOut)
+                    .onComplete(() => {
+                        // When the animation is FINISHED, allow clicking again
+                        isSpinning = false;
+                    })
+                    .start();
+            }
+           
+            const raycaster = new THREE.Raycaster();
+            const mouse = new THREE.Vector2();
+
+            // Defines what happens when arrow is clicked 
+            window.addEventListener('click', (event) => {
+
+                // convert mouse to normalized coords (-1 to +1)
+                mouse.x = (event.clientX / window.innerWidth) * 2 - 1; // so it ranges between -1 and 1
+                mouse.y = -(event.clientY / window.innerHeight) * 2 + 1; // so it ranges between -1 and 1, this is inverted
+
+                raycaster.setFromCamera(mouse, camera);
+                const intersects = raycaster.intersectObjects([topArrow, bottomArrow]);
+
+                if (intersects.length > 0) { // we clicked on something
+
+                    const clicked = intersects[0].object; // this is first object name
+                    if (clicked === topArrow) {
+                        console.log("UP arrow clicked");
+                        rotate(+1);
+                    }
+                    if (clicked === bottomArrow) {
+                        console.log("DOWN arrow clicked");
+                        rotate(-1);
+                    }
+                }
+            })
+
+            // Defines what happens when different 'room' is chosen
+            document.querySelectorAll('input[name="gallery"]').forEach(radio => {
+                radio.addEventListener("change", (e) => {
+                    TWEEN.removeAll();
+                    isSpinning = false;
+                    currentCategory = e.target.value;
+                    buildGallery();
+                });
+            });
+        };
+
+        // ==================== GALLERY ART ====================
+
+        // https://picsum.photos/seed/art3/400/400 - random pictures
+
+        const paintings = {
+
+            // search: animals, dog, cat, squirrel, horse
+            animals: [
+                {
+                    title: '',
+                    artist: '',
+                    date: '',
+                    description: '',
+                    link: '',
+                    image: 'https://archive.org/download/brooklynmuseum-o610-the-peaceable-kingdom/brooklynmuseum-o610i000-40.340_SL1.jpg'
+                },
+                {
+                    title: '',
+                    artist: '',
+                    date: '',
+                    description: '',
+                    link: '',
+                    image: 'https://archive.org/download/brooklynmuseum-o4342-standing-screen-tsuitate-of-a-tiger/brooklynmuseum-o4342i000-2007.32.20_PS1.jpg'
+                },
+                {
+                    title: '',
+                    artist: '',
+                    date: '',
+                    description: '',
+                    link: '',
+                    image: 'https://archive.org/download/brooklynmuseum-o4384-cow-in-an-enclosure-a-dog-barking/brooklynmuseum-o4384i000-21.61.jpg'
+                },
+                {
+                    title: '',
+                    artist: '',
+                    date: '',
+                    description: '',
+                    link: '',
+                    image: 'https://archive.org/download/brooklynmuseum-o84212-ocelot-or-leopard-cat/brooklynmuseum-o84212i000-64.98.53_bw_IMLS.jpg'
+                },
+                {
+                    title: '',
+                    artist: '',
+                    date: '',
+                    description: '',
+                    link: '',
+                    image: 'https://archive.org/download/brooklynmuseum-o84192-four-striped-ground-squirrel/brooklynmuseum-o84192i000-64.98.33_IMLS_PS4.jpg'
+                },
+                {
+                    title: '',
+                    artist: '',
+                    date: '',
+                    description: '',
+                    link: '',
+                    image: 'https://archive.org/download/brooklynmuseum-o272-the-sand-cart/brooklynmuseum-o272i000-24.85_SL1.jpg'
+                }
+
+            ],
+
+            // search: city, biuldings
+            architecture: [{
+                title: '',
+                artist: '',
+                date: '',
+                description: '',
+                link: '',
+                image: 'https://archive.org/download/brooklynmuseum-o13389-reconstruction-of-jerusalem/brooklynmuseum-o13389i000-00.159.6_PS1.jpg'
+            },
+            {
+                title: '',
+                artist: '',
+                date: '',
+                description: '',
+                link: '',
+                image: 'https://archive.org/download/brooklynmuseum-o1578-temples-and-bathing-ghat-at-benares/brooklynmuseum-o1578i000-77.150.1_PS1.jpg'
+            },
+            {
+                title: '',
+                artist: '',
+                date: '',
+                description: '',
+                link: '',
+                image: 'https://archive.org/download/brooklynmuseum-o2821-the-way-the-city-is-built/brooklynmuseum-o2821i000-50.149.2_PS2.jpg'
+            },
+            {
+                title: '',
+                artist: '',
+                date: '',
+                description: '',
+                link: '',
+                image: 'https://archive.org/download/brooklynmuseum-o1604-the-appian-way/brooklynmuseum-o1604i000-79.87_SL1.jpg'
+            },
+            {
+                title: '',
+                artist: '',
+                date: '',
+                description: '',
+                link: '',
+                image: 'https://archive.org/download/brooklynmuseum-o4377-the-doges-palace-le-palais-ducal/brooklynmuseum-o4377i000-20.634_SL1.jpg'
+            }],
+
+            // search: flowers
+            flowers: [
+                {
+                    title: 'Small Card Decorated with Mount Fuji and Flowers',
+                    artist: 'Christopher Grant La Farge',
+                    date: '1880',
+                    description: 'Watercolor, ink, and metallic paint on thin card stock',
+                    link: 'https://archive.org/details/brooklynmuseum-o2612-small-card-decorated-with-mount-fuji',
+                    image: 'https://dn710306.ca.archive.org/0/items/brooklynmuseum-o2612-small-card-decorated-with-mount-fuji/brooklynmuseum-o2612i000-2001.47.5.jpg',
+                },
+                {
+                    title: 'Apple Blossoms',
+                    artist: 'John William Hill',
+                    date: 'ca. 1874',
+                    description: 'Watercolor on paper',
+                    link: 'https://archive.org/details/brooklynmuseum-o1515-apple-blossoms',
+                    image: 'https://dn710901.ca.archive.org/0/items/brooklynmuseum-o1515-apple-blossoms/brooklynmuseum-o1515i000-74.170_SL1.jpg'
+                },
+                {
+                    title: 'Flowers on a Japanese Tray on a Mahogany Table',
+                    artist: 'John La Farge',
+                    date: '1879',
+                    description: 'Oil on panel',
+                    link: 'https://archive.org/details/brooklynmuseum-o2609-flowers-on-a-japanese-tray',
+                    image: 'https://archive.org/download/brooklynmuseum-o2609-flowers-on-a-japanese-tray/brooklynmuseum-o2609i000-2001.47.1_SL1.jpg'
+                },
+                {
+                    title: 'Flowers in a Vase (Zinnias)',
+                    artist: 'Maurice Brazil Prendergast',
+                    date: 'ca. 1910-1913',
+                    description: 'Oil on canvas',
+                    link: 'https://archive.org/details/brooklynmuseum-o474-flowers-in-a-vase-zinnias',
+                    image: 'https://archive.org/download/brooklynmuseum-o474-flowers-in-a-vase-zinnias/brooklynmuseum-o474i000-39.53_SL1.jpg'
+                },
+                {
+                    title: 'Jesus Looking through a Lattice (Jésus regardant à travers le treillis)',
+                    artist: 'James Tissot',
+                    date: '1886-1894',
+                    description: 'Opaque watercolor over graphite on gray wove paper',
+                    link: 'https://archive.org/details/brooklynmuseum-o4417-jesus-looking-through-a-lattice-jsus',
+                    image: 'https://dn710608.ca.archive.org/0/items/brooklynmuseum-o4417-jesus-looking-through-a-lattice-jsus/brooklynmuseum-o4417i000-00.159.11_PS1.jpg'
+                }
+            ],
+
+            // search: forest
+            forest: [
+                {
+                    title: '',
+                    artist: '',
+                    date: '',
+                    description: '',
+                    link: '',
+                    image: 'https://archive.org/download/brooklynmuseum-o1457-in-the-forest/brooklynmuseum-o1457i000-71.18.jpg'
+                },
+                {
+                    title: '',
+                    artist: '',
+                    date: '',
+                    description: '',
+                    link: '',
+                    image: 'https://archive.org/download/brooklynmuseum-o4966-the-edge-of-the-forest/brooklynmuseum-o4966i000-1995.64.jpg'
+                },
+                {
+                    title: '',
+                    artist: '',
+                    date: '',
+                    description: '',
+                    link: '',
+                    image: 'https://archive.org/download/brooklynmuseum-o1098-woodland-boulders/brooklynmuseum-o1098i000-53.228_PS1.jpg'
+                },
+                {
+                    title: '',
+                    artist: '',
+                    date: '',
+                    description: '',
+                    link: '',
+                    image: 'https://archive.org/download/brooklynmuseum-o4757-forest-scene/brooklynmuseum-o4757i000-51.11_SL1.jpg'
+                },
+                {
+                    title: '',
+                    artist: '',
+                    date: '',
+                    description: '',
+                    link: '',
+                    image: 'https://archive.org/download/brooklynmuseum-o2769-autumn-oaks-forest-of-fontainebleau/brooklynmuseum-o2769i000-05.87_bw.jpg'
+                }],
+
+            // search: landscape
+            landscape: [
+                {
+                    title: '',
+                    artist: '',
+                    date: '',
+                    description: '',
+                    link: '',
+                    image: 'https://archive.org/download/brooklynmuseum-o50127-view-of-fuji-from-miho-bay/brooklynmuseum-o50127i000-40.137_IMLS_PS3.jpg'
+                },
+                {
+                    title: '',
+                    artist: '',
+                    date: '',
+                    description: '',
+                    link: '',
+                    image: 'https://archive.org/download/brooklynmuseum-o1555-lake-george/brooklynmuseum-o1555i000-76.56_reference_SL1.jpg'
+                },
+                {
+                    title: '',
+                    artist: '',
+                    date: '',
+                    description: '',
+                    link: '',
+                    image: 'https://archive.org/download/brooklynmuseum-o4725-landscape-in-provence-paysage/brooklynmuseum-o4725i000-39.273.jpg'
+                },
+                {
+                    title: '',
+                    artist: '',
+                    date: '',
+                    description: '',
+                    link: '',
+                    image: 'https://archive.org/download/brooklynmuseum-o2751-in-the-jungle-florida/brooklynmuseum-o2751i000-11.547_SL1.jpg'
+                },
+                {
+                    title: '',
+                    artist: '',
+                    date: '',
+                    description: '',
+                    link: '',
+                    image: 'https://archive.org/download/brooklynmuseum-o2841-niagara-falls/brooklynmuseum-o2841i000-70.174_SL1.jpg'
+                }],
+
+            // search: portraits, people
+            people: [{
+                title: '',
+                artist: '',
+                date: '',
+                description: '',
+                link: '',
+                image: 'https://archive.org/download/brooklynmuseum-o2168-john-jacob-anderson-and-sons-john/brooklynmuseum-o2168i000-1993.82_SL1.jpg'
+            },
+            {
+                title: '',
+                artist: '',
+                date: '',
+                description: '',
+                link: '',
+                image: 'https://archive.org/download/brooklynmuseum-o13443-the-jews-took-up-rocks-to-stone-jesus/brooklynmuseum-o13443i000-00.159.176_PS2.jpg'
+            },
+                 {
+                title: '',
+                artist: '',
+                date: '',
+                description: '',
+                link: '',
+                image: 'https://archive.org/download/brooklynmuseum-o1910-boy-and-dog-iron-pier-coney-island/brooklynmuseum-o1910i000-x894.150_PS2.jpg'
+            },
+            {
+                title: '',
+                artist: '',
+                date: '',
+                description: '',
+                link: '',
+                image: 'https://archive.org/download/brooklynmuseum-o492-caught-napping-boys-caught-napping/brooklynmuseum-o492i000-39.608_SL1.jpg'
+            },         
+            {
+                title: '',
+                artist: '',
+                date: '',
+                description: '',
+                link: '',
+                image: 'https://archive.org/download/brooklynmuseum-o2634-eight-bells/brooklynmuseum-o2634i000-2003.26_PS1.jpg'
+            }],
+
+            // search: sky
+            sky: [
+                {
+                    title: 'Moonrise',
+                    artist: 'Charles-François Daubigny',
+                    date: '1877',
+                    description: 'Oil on panel',
+                    link: 'https://archive.org/details/brooklynmuseum-o4358-moonrise',
+                    image: 'https://archive.org/download/brooklynmuseum-o4358-moonrise/brooklynmuseum-o4358i000-13.59_SL1.jpg',
+                },
+                {
+                    title: 'Sunset over the Sea',
+                    artist: 'George Inness',
+                    date: '1887',
+                    description: 'Oil on panel',
+                    link: 'https://archive.org/details/brooklynmuseum-o442-sunset-over-the-sea',
+                    image: 'https://archive.org/download/brooklynmuseum-o442-sunset-over-the-sea/brooklynmuseum-o442i000-34.488_SL1.jpg'
+                },
+                {
+                    title: 'Stormy Sky over Landscape with Distant Church',
+                    artist: 'Jean-Michel Cels',
+                    date: 'July 1838',
+                    description: 'Oil on bluish-gray laid chain paper',
+                    link: 'https://archive.org/details/brooklynmuseum-o4996-stormy-sky-over-landscape-with-distant',
+                    image: 'https://archive.org/download/brooklynmuseum-o4996-stormy-sky-over-landscape-with-distant/brooklynmuseum-o4996i000-1998.26_framed_SL1.jpg'
+                },
+                {
+                    title: 'Sunrise on the Rondout Canal, Rosendale, N.Y.',
+                    artist: 'William Rickarby Miller',
+                    date: ' July 22, 1887',
+                    description: 'Pen, ink, wash and graphite on paper,',
+                    link: 'https://archive.org/details/brooklynmuseum-o60130-sunrise-on-the-rondout-canal',
+                    image: 'https://archive.org/download/brooklynmuseum-o60130-sunrise-on-the-rondout-canal/brooklynmuseum-o60130i000-47.7.1_bw_IMLS.jpg'
+                },]
+        }
+
+    </script>
 </body>
+
 </html>
