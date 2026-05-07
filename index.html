@@ -91,9 +91,9 @@
         <label><input type="radio" name="gallery" value="architecture">Architecture</label>
         <label><input type="radio" name="gallery" value="flowers">Flowers</label>
         <label><input type="radio" name="gallery" value="forest">Forest</label>
-        <label><input type="radio" name="gallery" value="landscape">Landscape</label>
-        <label><input type="radio" name="gallery" value="people">People</label>
-        <label><input type="radio" name="gallery" value="sky"> Sky</label>
+        <!--    <label><input type="radio" name="gallery" value="landscape">Landscape</label>
+        <label><input type="radio" name="gallery" value="people">People</label>    -->
+        <label><input type="radio" name="gallery" value="sky">Sky</label>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -255,7 +255,7 @@
             })
 
             // Defines what happens when arrow is clicked 
-            function rotate(aim) { 
+            function rotate(aim) {
                 // If already spinning, STOP and don't do anything else
                 if (isSpinning) return;
 
@@ -273,7 +273,7 @@
                     })
                     .start();
             }
-           
+
             const raycaster = new THREE.Raycaster();
             const mouse = new THREE.Vector2();
 
@@ -321,51 +321,51 @@
             // search: animals, dog, cat, squirrel, horse
             animals: [
                 {
-                    title: '',
-                    artist: '',
-                    date: '',
-                    description: '',
-                    link: '',
+                    title: 'The Peaceable Kingdom',
+                    artist: 'Edward Hicks',
+                    date: 'ca. 1833-1834',
+                    description: 'Oil on canvas, 17 7/16 x 23 9/16 in. (44.3 x 59.8 cm)',
+                    link: 'https://archive.org/details/brooklynmuseum-o610-the-peaceable-kingdom',
                     image: 'https://archive.org/download/brooklynmuseum-o610-the-peaceable-kingdom/brooklynmuseum-o610i000-40.340_SL1.jpg'
                 },
                 {
-                    title: '',
-                    artist: '',
-                    date: '',
-                    description: '',
-                    link: '',
+                    title: 'Standing Screen (Tsuitate) of a Tiger',
+                    artist: 'Kawanabe Kyosai',
+                    date: '1878',
+                    description: 'Woodblock color print, 9 x 11 5/16 in. (22.9 x 28.7 cm)',
+                    link: 'https://archive.org/details/brooklynmuseum-o4342-standing-screen-tsuitate-of-a-tiger',
                     image: 'https://archive.org/download/brooklynmuseum-o4342-standing-screen-tsuitate-of-a-tiger/brooklynmuseum-o4342i000-2007.32.20_PS1.jpg'
                 },
                 {
-                    title: '',
-                    artist: '',
-                    date: '',
-                    description: '',
-                    link: '',
+                    title: 'Cow in an Enclosure; A Dog Barking at Her',
+                    artist: 'Constant Troyon',
+                    date: 'ca. 1852-1863',
+                    description: 'Oil on pre-primed canvas, 28 1/4 x 35 1/4 in. (71.8 x 89.5 cm)',
+                    link: 'https://archive.org/details/brooklynmuseum-o4384-cow-in-an-enclosure-a-dog-barking',
                     image: 'https://archive.org/download/brooklynmuseum-o4384-cow-in-an-enclosure-a-dog-barking/brooklynmuseum-o4384i000-21.61.jpg'
                 },
                 {
-                    title: '',
-                    artist: '',
-                    date: '',
-                    description: '',
-                    link: '',
+                    title: 'Ocelot or Leopard-Cat',
+                    artist: 'John J. Audubon',
+                    date: '1846',
+                    description: 'Lithograph, 27 x 21 in. (68.6 x 53.3 cm)',
+                    link: 'https://archive.org/details/brooklynmuseum-o84212-ocelot-or-leopard-cat',
                     image: 'https://archive.org/download/brooklynmuseum-o84212-ocelot-or-leopard-cat/brooklynmuseum-o84212i000-64.98.53_bw_IMLS.jpg'
                 },
                 {
-                    title: '',
-                    artist: '',
-                    date: '',
-                    description: '',
-                    link: '',
+                    title: 'Four-Striped Ground Squirrel',
+                    artist: 'John J. Audubon',
+                    date: '1845-48',
+                    description: 'Lithograph, 21 x 27 in. (53.3 x 68.6 cm)',
+                    link: 'https://archive.org/details/brooklynmuseum-o84192-four-striped-ground-squirrel',
                     image: 'https://archive.org/download/brooklynmuseum-o84192-four-striped-ground-squirrel/brooklynmuseum-o84192i000-64.98.33_IMLS_PS4.jpg'
                 },
                 {
-                    title: '',
-                    artist: '',
-                    date: '',
-                    description: '',
-                    link: '',
+                    title: 'The Sand Cart',
+                    artist: 'George Wesley Bellows',
+                    date: '1917',
+                    description: 'Oil on canvas, 30 1/4 x 44 1/16 in. (76.8 x 111.9 cm)',
+                    link: 'https://archive.org/details/brooklynmuseum-o272-the-sand-cart',
                     image: 'https://archive.org/download/brooklynmuseum-o272-the-sand-cart/brooklynmuseum-o272i000-24.85_SL1.jpg'
                 }
 
@@ -373,43 +373,43 @@
 
             // search: city, biuldings
             architecture: [{
-                title: '',
-                artist: '',
-                date: '',
-                description: '',
-                link: '',
+                title: 'Reconstruction of Jerusalem and the Temple of Herod',
+                artist: 'James Tissot',
+                date: '1886-1894',
+                description: 'Opaque watercolor over graphite on gray wove paper, Image: 8 1/4 x 17 1/16 in. (21 x 43.3 cm)',
+                link: 'https://archive.org/details/brooklynmuseum-o13389-reconstruction-of-jerusalem',
                 image: 'https://archive.org/download/brooklynmuseum-o13389-reconstruction-of-jerusalem/brooklynmuseum-o13389i000-00.159.6_PS1.jpg'
             },
             {
-                title: '',
-                artist: '',
-                date: '',
-                description: '',
-                link: '',
+                title: 'Temples and Bathing Ghat at Benares',
+                artist: 'Edwin Lord Weeks',
+                date: 'ca. 1883-1885',
+                description: 'Oil on canvas, 19 15/16 x 29 15/16 in. (50.6 x 76 cm)',
+                link: 'https://archive.org/details/brooklynmuseum-o1578-temples-and-bathing-ghat-at-benares',
                 image: 'https://archive.org/download/brooklynmuseum-o1578-temples-and-bathing-ghat-at-benares/brooklynmuseum-o1578i000-77.150.1_PS1.jpg'
             },
             {
-                title: '',
-                artist: '',
-                date: '',
-                description: '',
-                link: '',
+                title: 'The Way the City is Built',
+                artist: 'Charles Henry Miller',
+                date: '1877',
+                description: 'Watercolor with graphite pencil underdrawing on moderately textured, moderately thick, cream, wove paper (cold-pressed watercolor paper), 12 7/8 x 18 1/2 in. (32.7 x 47 cm)',
+                link: 'https://archive.org/details/brooklynmuseum-o2821-the-way-the-city-is-built',
                 image: 'https://archive.org/download/brooklynmuseum-o2821-the-way-the-city-is-built/brooklynmuseum-o2821i000-50.149.2_PS2.jpg'
             },
             {
-                title: '',
-                artist: '',
-                date: '',
-                description: '',
-                link: '',
+                title: 'The Appian Way',
+                artist: 'John Linton Chapman',
+                date: '1869',
+                description: 'Oil on canvas, Frame: 3 5/8 x 38 3/4 x 81 5/16 in. (9.2 x 98.4 x 206.5 cm)',
+                link: 'https://archive.org/details/brooklynmuseum-o1604-the-appian-way',
                 image: 'https://archive.org/download/brooklynmuseum-o1604-the-appian-way/brooklynmuseum-o1604i000-79.87_SL1.jpg'
             },
             {
-                title: '',
-                artist: '',
-                date: '',
-                description: '',
-                link: '',
+                title: 'The Doge\'s Palace',
+                artist: 'Claude Monet',
+                date: '1908',
+                description: 'Oil on canvas, 32 x 39 in. (81.3 x 99.1cm)',
+                link: 'https://archive.org/details/brooklynmuseum-o4377-the-doges-palace-le-palais-ducal',
                 image: 'https://archive.org/download/brooklynmuseum-o4377-the-doges-palace-le-palais-ducal/brooklynmuseum-o4377i000-20.634_SL1.jpg'
             }],
 
@@ -419,7 +419,7 @@
                     title: 'Small Card Decorated with Mount Fuji and Flowers',
                     artist: 'Christopher Grant La Farge',
                     date: '1880',
-                    description: 'Watercolor, ink, and metallic paint on thin card stock',
+                    description: 'Watercolor, ink, and metallic paint on thin card stock, 3 1/2 x 5 in. (8.9 x 12.7 cm)',
                     link: 'https://archive.org/details/brooklynmuseum-o2612-small-card-decorated-with-mount-fuji',
                     image: 'https://dn710306.ca.archive.org/0/items/brooklynmuseum-o2612-small-card-decorated-with-mount-fuji/brooklynmuseum-o2612i000-2001.47.5.jpg',
                 },
@@ -427,7 +427,7 @@
                     title: 'Apple Blossoms',
                     artist: 'John William Hill',
                     date: 'ca. 1874',
-                    description: 'Watercolor on paper',
+                    description: 'Watercolor on paper, 8 13/16 x 15 1/2 in. (22.4 x 39.4 cm)',
                     link: 'https://archive.org/details/brooklynmuseum-o1515-apple-blossoms',
                     image: 'https://dn710901.ca.archive.org/0/items/brooklynmuseum-o1515-apple-blossoms/brooklynmuseum-o1515i000-74.170_SL1.jpg'
                 },
@@ -435,7 +435,7 @@
                     title: 'Flowers on a Japanese Tray on a Mahogany Table',
                     artist: 'John La Farge',
                     date: '1879',
-                    description: 'Oil on panel',
+                    description: 'Oil on panel, 10 3/8 x 18 1/16 in. (26.3 x 45.8 cm)',
                     link: 'https://archive.org/details/brooklynmuseum-o2609-flowers-on-a-japanese-tray',
                     image: 'https://archive.org/download/brooklynmuseum-o2609-flowers-on-a-japanese-tray/brooklynmuseum-o2609i000-2001.47.1_SL1.jpg'
                 },
@@ -443,7 +443,7 @@
                     title: 'Flowers in a Vase (Zinnias)',
                     artist: 'Maurice Brazil Prendergast',
                     date: 'ca. 1910-1913',
-                    description: 'Oil on canvas',
+                    description: 'Oil on canvas, 23 1/4 x 25 3/16 in. (59.1 x 64 cm)',
                     link: 'https://archive.org/details/brooklynmuseum-o474-flowers-in-a-vase-zinnias',
                     image: 'https://archive.org/download/brooklynmuseum-o474-flowers-in-a-vase-zinnias/brooklynmuseum-o474i000-39.53_SL1.jpg'
                 },
@@ -451,139 +451,53 @@
                     title: 'Jesus Looking through a Lattice (Jésus regardant à travers le treillis)',
                     artist: 'James Tissot',
                     date: '1886-1894',
-                    description: 'Opaque watercolor over graphite on gray wove paper',
+                    description: 'Opaque watercolor over graphite on gray wove paper, Image: 5 11/16 x 6 15/16 in. (14.4 x 17.6 cm)',
                     link: 'https://archive.org/details/brooklynmuseum-o4417-jesus-looking-through-a-lattice-jsus',
                     image: 'https://dn710608.ca.archive.org/0/items/brooklynmuseum-o4417-jesus-looking-through-a-lattice-jsus/brooklynmuseum-o4417i000-00.159.11_PS1.jpg'
-                }
-            ],
+                }],
 
             // search: forest
             forest: [
                 {
-                    title: '',
-                    artist: '',
-                    date: '',
-                    description: '',
-                    link: '',
+                    title: 'In the Forest',
+                    artist: 'William Holbrook Beard',
+                    date: '1856',
+                    description: 'Oil on canvas, 25 13/16 x 36 in. (65.6 x 91.4 cm)',
+                    link: 'https://archive.org/details/brooklynmuseum-o1457-in-the-forest',
                     image: 'https://archive.org/download/brooklynmuseum-o1457-in-the-forest/brooklynmuseum-o1457i000-71.18.jpg'
                 },
                 {
-                    title: '',
-                    artist: '',
-                    date: '',
-                    description: '',
-                    link: '',
+                    title: 'The Edge of the Forest',
+                    artist: 'Constant Troyon',
+                    date: 'late 1830s',
+                    description: 'Oil on canvas, 12 13/16 x 18 3/16 x 1/2 in. (32.5 x 46.1 x 1.3 cm)',
+                    link: 'https://archive.org/details/brooklynmuseum-o4966-the-edge-of-the-forest',
                     image: 'https://archive.org/download/brooklynmuseum-o4966-the-edge-of-the-forest/brooklynmuseum-o4966i000-1995.64.jpg'
                 },
                 {
-                    title: '',
-                    artist: '',
-                    date: '',
-                    description: '',
-                    link: '',
+                    title: 'Woodland Boulders',
+                    artist: 'William Trost Richards',
+                    date: 'ca. 1877-1878',
+                    description: 'Transparent and opaque watercolors over graphite on gray/green, moderately thick, smooth textured wove paper, Sheet: 10 1/16 x 14 7/16 in. (25.6 x 36.7 cm)',
+                    link: 'https://archive.org/details/brooklynmuseum-o1098-woodland-boulders',
                     image: 'https://archive.org/download/brooklynmuseum-o1098-woodland-boulders/brooklynmuseum-o1098i000-53.228_PS1.jpg'
                 },
                 {
-                    title: '',
-                    artist: '',
-                    date: '',
-                    description: '',
-                    link: '',
+                    title: 'Forest Scene',
+                    artist: 'Narcisse-Virgile Diaz de la Peña',
+                    date: '1844-1860',
+                    description: 'Oil on cradled panel, 17 11/16 x 21 5/8 in. (44.9 x 54.9 cm)',
+                    link: 'https://archive.org/details/brooklynmuseum-o4757-forest-scene',
                     image: 'https://archive.org/download/brooklynmuseum-o4757-forest-scene/brooklynmuseum-o4757i000-51.11_SL1.jpg'
                 },
                 {
-                    title: '',
-                    artist: '',
-                    date: '',
-                    description: '',
-                    link: '',
+                    title: 'Autumn Oaks, Forest of Fontainebleau',
+                    artist: 'Paul Dougherty',
+                    date: 'ca. 1900',
+                    description: 'Oil on canvas, 35 1/2 x 47 1/8 in. (90.2 x 119.7 cm)',
+                    link: 'https://archive.org/details/brooklynmuseum-o2769-autumn-oaks-forest-of-fontainebleau',
                     image: 'https://archive.org/download/brooklynmuseum-o2769-autumn-oaks-forest-of-fontainebleau/brooklynmuseum-o2769i000-05.87_bw.jpg'
                 }],
-
-            // search: landscape
-            landscape: [
-                {
-                    title: '',
-                    artist: '',
-                    date: '',
-                    description: '',
-                    link: '',
-                    image: 'https://archive.org/download/brooklynmuseum-o50127-view-of-fuji-from-miho-bay/brooklynmuseum-o50127i000-40.137_IMLS_PS3.jpg'
-                },
-                {
-                    title: '',
-                    artist: '',
-                    date: '',
-                    description: '',
-                    link: '',
-                    image: 'https://archive.org/download/brooklynmuseum-o1555-lake-george/brooklynmuseum-o1555i000-76.56_reference_SL1.jpg'
-                },
-                {
-                    title: '',
-                    artist: '',
-                    date: '',
-                    description: '',
-                    link: '',
-                    image: 'https://archive.org/download/brooklynmuseum-o4725-landscape-in-provence-paysage/brooklynmuseum-o4725i000-39.273.jpg'
-                },
-                {
-                    title: '',
-                    artist: '',
-                    date: '',
-                    description: '',
-                    link: '',
-                    image: 'https://archive.org/download/brooklynmuseum-o2751-in-the-jungle-florida/brooklynmuseum-o2751i000-11.547_SL1.jpg'
-                },
-                {
-                    title: '',
-                    artist: '',
-                    date: '',
-                    description: '',
-                    link: '',
-                    image: 'https://archive.org/download/brooklynmuseum-o2841-niagara-falls/brooklynmuseum-o2841i000-70.174_SL1.jpg'
-                }],
-
-            // search: portraits, people
-            people: [{
-                title: '',
-                artist: '',
-                date: '',
-                description: '',
-                link: '',
-                image: 'https://archive.org/download/brooklynmuseum-o2168-john-jacob-anderson-and-sons-john/brooklynmuseum-o2168i000-1993.82_SL1.jpg'
-            },
-            {
-                title: '',
-                artist: '',
-                date: '',
-                description: '',
-                link: '',
-                image: 'https://archive.org/download/brooklynmuseum-o13443-the-jews-took-up-rocks-to-stone-jesus/brooklynmuseum-o13443i000-00.159.176_PS2.jpg'
-            },
-                 {
-                title: '',
-                artist: '',
-                date: '',
-                description: '',
-                link: '',
-                image: 'https://archive.org/download/brooklynmuseum-o1910-boy-and-dog-iron-pier-coney-island/brooklynmuseum-o1910i000-x894.150_PS2.jpg'
-            },
-            {
-                title: '',
-                artist: '',
-                date: '',
-                description: '',
-                link: '',
-                image: 'https://archive.org/download/brooklynmuseum-o492-caught-napping-boys-caught-napping/brooklynmuseum-o492i000-39.608_SL1.jpg'
-            },         
-            {
-                title: '',
-                artist: '',
-                date: '',
-                description: '',
-                link: '',
-                image: 'https://archive.org/download/brooklynmuseum-o2634-eight-bells/brooklynmuseum-o2634i000-2003.26_PS1.jpg'
-            }],
 
             // search: sky
             sky: [
@@ -591,7 +505,7 @@
                     title: 'Moonrise',
                     artist: 'Charles-François Daubigny',
                     date: '1877',
-                    description: 'Oil on panel',
+                    description: 'Oil on panel, 15 7/8 x 26 3/4 in. (40.3 x 67.9 cm)',
                     link: 'https://archive.org/details/brooklynmuseum-o4358-moonrise',
                     image: 'https://archive.org/download/brooklynmuseum-o4358-moonrise/brooklynmuseum-o4358i000-13.59_SL1.jpg',
                 },
@@ -599,7 +513,7 @@
                     title: 'Sunset over the Sea',
                     artist: 'George Inness',
                     date: '1887',
-                    description: 'Oil on panel',
+                    description: 'Oil on panel, 22 1/16 x 36 1/8 in. (56 x 91.8 cm)',
                     link: 'https://archive.org/details/brooklynmuseum-o442-sunset-over-the-sea',
                     image: 'https://archive.org/download/brooklynmuseum-o442-sunset-over-the-sea/brooklynmuseum-o442i000-34.488_SL1.jpg'
                 },
@@ -607,15 +521,23 @@
                     title: 'Stormy Sky over Landscape with Distant Church',
                     artist: 'Jean-Michel Cels',
                     date: 'July 1838',
-                    description: 'Oil on bluish-gray laid chain paper',
+                    description: 'Oil on bluish-gray laid chain paper, 6 7/8 x 11 3/8 in. (17.5 x 28.9 cm)',
                     link: 'https://archive.org/details/brooklynmuseum-o4996-stormy-sky-over-landscape-with-distant',
                     image: 'https://archive.org/download/brooklynmuseum-o4996-stormy-sky-over-landscape-with-distant/brooklynmuseum-o4996i000-1998.26_framed_SL1.jpg'
+                },
+                {
+                    title: 'Rain Clouds Gathering-Scene Amongst the Allegheny Mountains',
+                    artist: 'George Harvey',
+                    date: 'ca. 1840',
+                    description: 'Watercolor over graphite, Sheet: 8 3/8 x 13 5/8 in. (21.3 x 34.6 cm)',
+                    link: 'https://archive.org/details/brooklynmuseum-o59393-rain-clouds-gathering-scene-amongst',
+                    image: 'https://archive.org/download/brooklynmuseum-o59393-rain-clouds-gathering-scene-amongst/brooklynmuseum-o59393i000-46.50.jpg',
                 },
                 {
                     title: 'Sunrise on the Rondout Canal, Rosendale, N.Y.',
                     artist: 'William Rickarby Miller',
                     date: ' July 22, 1887',
-                    description: 'Pen, ink, wash and graphite on paper,',
+                    description: 'Pen, ink, wash and graphite on paper, Sheet: 10 13/16 x 15 in. (27.5 x 38.1 cm)',
                     link: 'https://archive.org/details/brooklynmuseum-o60130-sunrise-on-the-rondout-canal',
                     image: 'https://archive.org/download/brooklynmuseum-o60130-sunrise-on-the-rondout-canal/brooklynmuseum-o60130i000-47.7.1_bw_IMLS.jpg'
                 },]
