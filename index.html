@@ -75,10 +75,83 @@
             color: white;
             font-family: 'Open Sans';
         }
-    </style>
-</head>
+        <style>
+    body {
+        margin: 0;
+        font-family: 'Open Sans';
+        background: radial-gradient(circle, #1a1a1a, #000);
+    }
 
+    h1,
+    h2,
+    h3,
+    h5 {
+        color: white;
+        text-align: right;
+        font-family: 'Open Sans';
+        font-weight: 100;
+        transition: ease-in-out;
+    }
+
+    #title {
+        position: fixed;
+        top: 20px;
+        right: 40px;
+        font-size: 4em;
+    }
+
+    #artist {
+        position: fixed;
+        top: 100px;
+        right: 40px;
+        font-size: 2.5em;
+    }
+
+    #date {
+        position: fixed;
+        top: 160px;
+        right: 40px;
+    }
+
+    #description {
+        position: fixed;
+        top: 200px;
+        right: 40px;
+        width: 300px;
+    }
+
+    #link {
+        position: fixed;
+        top: 320px;
+        right: 40px;
+    }
+
+    #controls {
+        position: fixed;
+        left: 20px;
+        top: 0;
+        height: 100vh;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+
+        color: white;
+        font-family: 'Open Sans';
+    }
+
+    #controls label {
+        display: block;
+        padding: 10px;
+        margin: 5px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 10px;
+    }
+</style>
+    
+</head>
 <body>
+
 
     <h1 id='title'>Title</h1>
     <h2 id='artist'>Artist</h2>
