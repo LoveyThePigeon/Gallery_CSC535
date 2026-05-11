@@ -13,6 +13,8 @@
     <style>
         body {
             margin: 0;
+            font-family: 'Open Sans';
+            background: radial-gradient(circle, #1a1a1a, #000);
         }
 
         h1,
@@ -21,9 +23,8 @@
         h5 {
             color: white;
             text-align: right;
-            font-family: 'Open+Sans';
+            font-family: 'Open Sans';
             font-weight: 100;
-            transition: ease-in-out;
         }
 
         #title {
@@ -31,6 +32,7 @@
             top: 20px;
             right: 40px;
             font-size: 4em;
+            margin: 0;
         }
 
         #artist {
@@ -38,12 +40,14 @@
             top: 100px;
             right: 40px;
             font-size: 2.5em;
+            margin: 0;
         }
 
         #date {
             position: fixed;
             top: 160px;
             right: 40px;
+            margin: 0;
         }
 
         #description {
@@ -51,127 +55,80 @@
             top: 200px;
             right: 40px;
             width: 300px;
+            margin: 0;
         }
 
         #link {
             position: fixed;
             top: 320px;
             right: 40px;
+            margin: 0;
+        }
+
+        #link a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+
+        #link a:hover {
+            color: white;
         }
 
         #controls {
             position: fixed;
             left: 20px;
-            top: 0;
-            height: 100vh;
-            /* full screen height */
-
+            top: 50%;
+            transform: translateY(-50%);
             display: flex;
             flex-direction: column;
-            /* stack vertically */
-            justify-content: space-evenly;
-            /* evenly spread */
-
-            color: white;
+            gap: 4px;
             font-family: 'Open Sans';
         }
-        <style>
-    body {
-        margin: 0;
-        font-family: 'Open Sans';
-        background: radial-gradient(circle, #1a1a1a, #000);
-    }
 
-    h1,
-    h2,
-    h3,
-    h5 {
-        color: white;
-        text-align: right;
-        font-family: 'Open Sans';
-        font-weight: 100;
-        transition: ease-in-out;
-    }
+        #controls input[type="radio"] {
+            display: none;
+        }
 
-    #title {
-        position: fixed;
-        top: 20px;
-        right: 40px;
-        font-size: 4em;
-    }
+        #controls label {
+            padding: 6px 16px 6px 12px;
+            border-left: 2px solid transparent;
+            cursor: pointer;
+            font-size: 0.82em;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.35);
+            transform: translateX(0);
+            transition: color 0.22s ease, border-left-color 0.22s ease, transform 0.22s ease;
+        }
 
-    #artist {
-        position: fixed;
-        top: 100px;
-        right: 40px;
-        font-size: 2.5em;
-    }
+        #controls label:hover {
+            color: rgba(255, 255, 255, 0.8);
+            border-left-color: rgba(255, 255, 255, 0.5);
+            transform: translateX(6px);
+        }
 
-    #date {
-        position: fixed;
-        top: 160px;
-        right: 40px;
-    }
-
-    #description {
-        position: fixed;
-        top: 200px;
-        right: 40px;
-        width: 300px;
-    }
-
-    #link {
-        position: fixed;
-        top: 320px;
-        right: 40px;
-    }
-
-    #controls {
-        position: fixed;
-        left: 20px;
-        top: 0;
-        height: 100vh;
-
-        display: flex;
-        flex-direction: column;
-        justify-content: space-evenly;
-
-        color: white;
-        font-family: 'Open Sans';
-    }
-
-    #controls label {
-    display: block;
-    padding: 10px 14px;
-    margin: 6px;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
-    cursor: pointer;
-    transition: 0.2s ease;
-}
-
-#controls label:hover {
-    background: rgba(255, 255, 255, 0.18);
-} 
-    
+        #controls label:has(input:checked) {
+            color: white;
+            border-left-color: white;
+            transform: translateX(6px);
+        }
+    </style>
 </head>
 <body>
 
-
-    <h1 id='title'>Title</h1>
-    <h2 id='artist'>Artist</h2>
-    <h3 id='date'>Date</h3>
-    <h3 id='description'>Description</h3>
-    <h5 id='link'>Link</h5>
+    <h1 id='title'></h1>
+    <h2 id='artist'></h2>
+    <h3 id='date'></h3>
+    <h3 id='description'></h3>
+    <h5 id='link'></h5>
 
     <div id="controls">
         <label><input type="radio" name="gallery" value="animals" checked> Animals</label>
-        <label><input type="radio" name="gallery" value="architecture">Architecture</label>
-        <label><input type="radio" name="gallery" value="flowers">Flowers</label>
-        <label><input type="radio" name="gallery" value="forest">Forest</label>
-        <!--    <label><input type="radio" name="gallery" value="landscape">Landscape</label>
-        <label><input type="radio" name="gallery" value="people">People</label>    -->
-        <label><input type="radio" name="gallery" value="sky">Sky</label>
+        <label><input type="radio" name="gallery" value="architecture"> Architecture</label>
+        <label><input type="radio" name="gallery" value="flowers"> Flowers</label>
+        <label><input type="radio" name="gallery" value="forest"> Forest</label>
+        <label><input type="radio" name="gallery" value="sky"> Sky</label>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -181,173 +138,162 @@
     <script>
 
         let count = 1;
-        let isSpinning = false; // The wheel starts still
+        let isSpinning = false;
+        let currentIndex = 0;
 
         window.onload = () => {
 
             // ==================== INITIAL SETUP ====================
 
-            // Renderer setup
-            const renderer = new THREE.WebGLRenderer(); // New renderer
-            renderer.setSize(window.innerWidth, window.innerHeight); // Make it size of the window
-            renderer.setAnimationLoop(animate); // Attach animation loop to run constantly
-            document.body.appendChild(renderer.domElement); // Adds Canvas to website
+            const renderer = new THREE.WebGLRenderer();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setAnimationLoop(animate);
+            document.body.appendChild(renderer.domElement);
 
-            // Scene and camera setup
             const scene = new THREE.Scene();
-            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000); // (field of view, aspect ratio, closes object we can see and furthest object)
-            camera.position.set(0, 0, 0); // Camera is placed at the center of the wheel
-            camera.lookAt(0, 0, -5); // Camera looks at the position of paintings
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(0, 0, 0);
+            camera.lookAt(0, 0, -5);
 
-            // Starting position is (0,0,0)
-            const startingPosition = new THREE.Object3D(); // Point in space, but other figure can be connected to it in group
+            const startingPosition = new THREE.Object3D();
             scene.add(startingPosition);
 
-            // Creating Texture Loader
             const textureLoader = new THREE.TextureLoader();
 
             // ==================== CREATING GALLERY ====================
 
             let currentCategory = "animals";
 
-            function buildGallery() {
+            function updateInfoPanel(index) {
+                const p = paintings[currentCategory][index];
+                document.getElementById('title').textContent = p.title;
+                document.getElementById('artist').textContent = p.artist;
+                document.getElementById('date').textContent = p.date;
+                document.getElementById('description').textContent = p.description;
+                document.getElementById('link').innerHTML =
+                    `<a href="${p.link}" target="_blank" rel="noopener noreferrer">View at museum &rarr;</a>`;
+            }
 
+            function buildGallery() {
+                currentIndex = 0;
                 startingPosition.rotation.x = 0;
 
-                // Clears old art, paintings and frames are connected to starting position
-                while (startingPosition.children.length > 0) { // Checks if any images are loaded
-                    startingPosition.remove(startingPosition.children[0]); // Removes images until nothing left
+                while (startingPosition.children.length > 0) {
+                    startingPosition.remove(startingPosition.children[0]);
                 }
 
                 let currentPaintings = paintings[currentCategory];
                 count = currentPaintings.length;
 
-                // ==================== 'FERRIS WHEEL'-LIKE GALLERY ====================
-
-                //let count = paintings.flowers.length;
                 for (let i = 0; i < count; i++) {
+                    const group = new THREE.Object3D();
+                    group.rotation.x = (2 * Math.PI / count) * i;
+                    startingPosition.add(group);
 
-                    // Groups  connects art and framing together
-                    const group = new THREE.Object3D(); // Point in space, other figure can be connected to it in group
-                    group.rotation.x = (2 * Math.PI / count) * i; // roates so the rectangles are not on top of each other, angle calculated from the number of rectangles
-                    startingPosition.add(group); // Groups are attached to starting position
-
-                    // Creates framing for art
-                    const framing = new THREE.Mesh( // Combines geometry and material
-                        geometry = new THREE.BoxGeometry(3.3, 2.3, 0.09), // Dimension of the rectangular prism (width of the front, height, thickness)
-                        material = new THREE.MeshStandardMaterial({ color: 0x613613 }) // Fill for sides of rec. prism
+                    const framing = new THREE.Mesh(
+                        new THREE.BoxGeometry(5.3, 3.8, 0.09),
+                        new THREE.MeshStandardMaterial({ color: 0x613613 })
                     );
-                    framing.position.z = -5; // This pushes the frame rectangle further from us
-                    group.add(framing); // Adding framing to group
+                    framing.position.z = -5;
+                    group.add(framing);
 
-                    // Creates art
-                    const artwork = textureLoader.load(currentPaintings[i].image); // Texture
+                    const artwork = textureLoader.load(currentPaintings[i].image);
                     artwork.colorSpace = THREE.SRGBColorSpace;
-                    // Defines art box
-                    const art = new THREE.Mesh( // Combines geometry and material
-                        geometry = new THREE.BoxGeometry(3, 2, 0.1), // Dimension of the rectangular prism that is going to hold art (width of the front, height, thickness)
-                        material = new THREE.MeshStandardMaterial({ map: artwork }) // Fill for sides of rec. prism
+                    const art = new THREE.Mesh(
+                        new THREE.BoxGeometry(5, 3.5, 0.1),
+                        new THREE.MeshStandardMaterial({ map: artwork })
                     );
-                    art.position.z = -5; // This pushes the art rectangle further from us
-                    group.add(art); // Adding art to group
-
+                    art.position.z = -5;
+                    group.add(art);
                 }
-            };
+
+                updateInfoPanel(0);
+            }
 
             buildGallery();
 
             // ==================== CREATING ARROWS ====================
 
-            // Makes arrow drawing to use for arrows
             function makeArrowTexture() {
                 const canvas = document.createElement("canvas");
                 canvas.width = 128;
                 canvas.height = 128;
-
                 const ctx = canvas.getContext("2d");
-
                 ctx.fillStyle = "white";
                 ctx.strokeStyle = "black";
                 ctx.lineWidth = 6;
-
                 ctx.beginPath();
-
-                // triangle arrow
-                ctx.moveTo(64, 20);   // top
-                ctx.lineTo(20, 90);   // bottom left
-                ctx.lineTo(108, 90);  // bottom right
-
+                ctx.moveTo(64, 20);
+                ctx.lineTo(20, 90);
+                ctx.lineTo(108, 90);
                 ctx.closePath();
                 ctx.fill();
                 ctx.stroke();
-
                 return new THREE.CanvasTexture(canvas);
             }
 
-            // To make up and down arrows (textures)
             const upTexture = makeArrowTexture();
             const downTexture = upTexture.clone();
             downTexture.center.set(0.5, 0.5);
-            downTexture.rotation = Math.PI; // rotate for arrow to point down
-            upTexture.colorSpace = THREE.SRGBColorSpace; // Keeps colors accurate
+            downTexture.rotation = Math.PI;
+            upTexture.colorSpace = THREE.SRGBColorSpace;
             downTexture.colorSpace = THREE.SRGBColorSpace;
 
-            // Defines top arrow
-            const topArrow = new THREE.Mesh( // Combines geometry and material
-                geometry = new THREE.BoxGeometry(0.5, 0.5, 0.01), // Dimension of the rectangular prism that is going to hold art and two arrows (width of the front, height, thickness)
-                material = new THREE.MeshStandardMaterial({ map: upTexture }) // Fill for sides of rec. prism
+            const topArrow = new THREE.Mesh(
+                new THREE.BoxGeometry(0.5, 0.5, 0.01),
+                new THREE.MeshStandardMaterial({ map: upTexture })
             );
-            scene.add(topArrow); // Adding small rectangle arrow to group
-            topArrow.position.set(2, 1, -4);
+            scene.add(topArrow);
+            topArrow.position.set(3.5, 1, -4);
 
-            // Defines bottom arrow
-            const bottomArrow = new THREE.Mesh( // Combines geometry and material
-                geometry = new THREE.BoxGeometry(0.5, 0.5, 0.01), // Dimension of the rectangular prism that is going to hold art and two arrows (width of the front, height, thickness)
-                material = new THREE.MeshStandardMaterial({ map: downTexture }) // Fill for sides of rec. prism
+            const bottomArrow = new THREE.Mesh(
+                new THREE.BoxGeometry(0.5, 0.5, 0.01),
+                new THREE.MeshStandardMaterial({ map: downTexture })
             );
-            scene.add(bottomArrow); // Adding small rectangle arrow to group        
-            bottomArrow.position.set(2, -1, -4);
+            scene.add(bottomArrow);
+            bottomArrow.position.set(3.5, -1, -4);
 
             // ==================== OTHER SETUP ====================
 
-            // Light setup
-            const light = new THREE.SpotLight(0xfff2cc, 2.0, 25.0, 0.6, 0.6); // color, brightness, how far the color reaches, beam width in radians, fading, how it fades )
-            light.position.set(0, 6, 6); // Centered, 6 units UP, and 6 units BEHIND the camera
-            light.target.position.set(0, 0, -5); // Shines at art
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+            scene.add(ambientLight);
+
+            const light = new THREE.SpotLight(0xfff2cc, 2.0, 25.0, 0.6, 0.6);
+            light.position.set(0, 6, 6);
+            light.target.position.set(0, 0, -5);
             scene.add(light);
             scene.add(light.target);
 
-            // Animation - runs constantly, see renderer setup
             function animate() {
-                renderer.render(scene, camera); // Render the scene from the view of the camera
+                renderer.render(scene, camera);
                 TWEEN.update();
             }
 
             // ==================== EVENT LISTENERS ====================
 
-            // Event listener for screen resize
             window.addEventListener('resize', () => {
-                camera.aspect = window.innerWidth / window.innerHeight;   // Recalculate the ratio based on new window size
-                camera.updateProjectionMatrix();    // Update the camera
-                renderer.setSize(window.innerWidth, window.innerHeight); // Update renderer
-            })
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
 
-            // Defines what happens when arrow is clicked 
             function rotate(aim) {
-                // If already spinning, STOP and don't do anything else
                 if (isSpinning) return;
-
-                // If we aren't spinning, set it to true
                 isSpinning = true;
 
                 const changeInX = aim * (2 * Math.PI / count);
 
                 new TWEEN.Tween(startingPosition.rotation)
-                    .to({ x: startingPosition.rotation.x + changeInX }, 2000)
+                    .to({ x: startingPosition.rotation.x + changeInX }, 1300)
                     .easing(TWEEN.Easing.Back.InOut)
                     .onComplete(() => {
-                        // When the animation is FINISHED, allow clicking again
                         isSpinning = false;
+                        // aim +1 (up arrow) brings the previous painting to front
+                        // aim -1 (down arrow) brings the next painting to front
+                        currentIndex = aim === 1
+                            ? (currentIndex - 1 + count) % count
+                            : (currentIndex + 1) % count;
+                        updateInfoPanel(currentIndex);
                     })
                     .start();
             }
@@ -355,31 +301,91 @@
             const raycaster = new THREE.Raycaster();
             const mouse = new THREE.Vector2();
 
-            // Defines what happens when arrow is clicked 
-            window.addEventListener('click', (event) => {
+            let isDragging = false;
+            let hasDragged = false;
+            let dragStartY = 0;
+            let dragStartRotation = 0;
+            let hoveredArrow = null;
 
-                // convert mouse to normalized coords (-1 to +1)
-                mouse.x = (event.clientX / window.innerWidth) * 2 - 1; // so it ranges between -1 and 1
-                mouse.y = -(event.clientY / window.innerHeight) * 2 + 1; // so it ranges between -1 and 1, this is inverted
+            function snapToNearest() {
+                const slotAngle = 2 * Math.PI / count;
+                const nearestSlot = Math.round(startingPosition.rotation.x / slotAngle);
+                const targetRot = nearestSlot * slotAngle;
+                const newIndex = ((-nearestSlot % count) + count) % count;
+                isSpinning = true;
+                new TWEEN.Tween(startingPosition.rotation)
+                    .to({ x: targetRot }, 400)
+                    .easing(TWEEN.Easing.Quadratic.Out)
+                    .onComplete(() => {
+                        isSpinning = false;
+                        currentIndex = newIndex;
+                        updateInfoPanel(currentIndex);
+                    })
+                    .start();
+            }
 
+            window.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                hasDragged = false;
+                dragStartY = e.clientY;
+                dragStartRotation = startingPosition.rotation.x;
+                document.body.style.cursor = 'grabbing';
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (isDragging) {
+                    const deltaY = e.clientY - dragStartY;
+                    if (Math.abs(deltaY) > 5) {
+                        hasDragged = true;
+                        TWEEN.removeAll();
+                        isSpinning = false;
+                    }
+                    if (hasDragged) {
+                        const sensitivity = (2 * Math.PI / count) / (window.innerHeight * 0.5);
+                        startingPosition.rotation.x = dragStartRotation - deltaY * sensitivity;
+                    }
+                    return;
+                }
+                // Arrow hover detection
+                mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+                mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
                 raycaster.setFromCamera(mouse, camera);
                 const intersects = raycaster.intersectObjects([topArrow, bottomArrow]);
+                const newHovered = intersects.length > 0 ? intersects[0].object : null;
+                if (newHovered !== hoveredArrow) {
+                    if (hoveredArrow) hoveredArrow.scale.set(1, 1, 1);
+                    if (newHovered) newHovered.scale.set(1.3, 1.3, 1);
+                    hoveredArrow = newHovered;
+                }
+                document.body.style.cursor = newHovered ? 'pointer' : 'default';
+            });
 
-                if (intersects.length > 0) { // we clicked on something
-
-                    const clicked = intersects[0].object; // this is first object name
-                    if (clicked === topArrow) {
-                        console.log("UP arrow clicked");
-                        rotate(+1);
-                    }
-                    if (clicked === bottomArrow) {
-                        console.log("DOWN arrow clicked");
-                        rotate(-1);
+            window.addEventListener('mouseup', (e) => {
+                if (!isDragging) return;
+                isDragging = false;
+                document.body.style.cursor = hoveredArrow ? 'pointer' : 'default';
+                if (hasDragged) {
+                    snapToNearest();
+                } else {
+                    mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+                    mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+                    raycaster.setFromCamera(mouse, camera);
+                    const intersects = raycaster.intersectObjects([topArrow, bottomArrow]);
+                    if (intersects.length > 0) {
+                        const clicked = intersects[0].object;
+                        if (clicked === topArrow) rotate(-1);
+                        if (clicked === bottomArrow) rotate(+1);
                     }
                 }
-            })
+            });
 
-            // Defines what happens when different 'room' is chosen
+            window.addEventListener('mouseleave', () => {
+                if (isDragging && hasDragged) snapToNearest();
+                isDragging = false;
+                document.body.style.cursor = 'default';
+                if (hoveredArrow) { hoveredArrow.scale.set(1, 1, 1); hoveredArrow = null; }
+            });
+
             document.querySelectorAll('input[name="gallery"]').forEach(radio => {
                 radio.addEventListener("change", (e) => {
                     TWEEN.removeAll();
@@ -391,8 +397,6 @@
         };
 
         // ==================== GALLERY ART ====================
-
-        // https://picsum.photos/seed/art3/400/400 - random pictures
 
         const paintings = {
 
@@ -446,50 +450,51 @@
                     link: 'https://archive.org/details/brooklynmuseum-o272-the-sand-cart',
                     image: 'https://archive.org/download/brooklynmuseum-o272-the-sand-cart/brooklynmuseum-o272i000-24.85_SL1.jpg'
                 }
-
             ],
 
-            // search: city, biuldings
-            architecture: [{
-                title: 'Reconstruction of Jerusalem and the Temple of Herod',
-                artist: 'James Tissot',
-                date: '1886-1894',
-                description: 'Opaque watercolor over graphite on gray wove paper, Image: 8 1/4 x 17 1/16 in. (21 x 43.3 cm)',
-                link: 'https://archive.org/details/brooklynmuseum-o13389-reconstruction-of-jerusalem',
-                image: 'https://archive.org/download/brooklynmuseum-o13389-reconstruction-of-jerusalem/brooklynmuseum-o13389i000-00.159.6_PS1.jpg'
-            },
-            {
-                title: 'Temples and Bathing Ghat at Benares',
-                artist: 'Edwin Lord Weeks',
-                date: 'ca. 1883-1885',
-                description: 'Oil on canvas, 19 15/16 x 29 15/16 in. (50.6 x 76 cm)',
-                link: 'https://archive.org/details/brooklynmuseum-o1578-temples-and-bathing-ghat-at-benares',
-                image: 'https://archive.org/download/brooklynmuseum-o1578-temples-and-bathing-ghat-at-benares/brooklynmuseum-o1578i000-77.150.1_PS1.jpg'
-            },
-            {
-                title: 'The Way the City is Built',
-                artist: 'Charles Henry Miller',
-                date: '1877',
-                description: 'Watercolor with graphite pencil underdrawing on moderately textured, moderately thick, cream, wove paper (cold-pressed watercolor paper), 12 7/8 x 18 1/2 in. (32.7 x 47 cm)',
-                link: 'https://archive.org/details/brooklynmuseum-o2821-the-way-the-city-is-built',
-                image: 'https://archive.org/download/brooklynmuseum-o2821-the-way-the-city-is-built/brooklynmuseum-o2821i000-50.149.2_PS2.jpg'
-            },
-            {
-                title: 'The Appian Way',
-                artist: 'John Linton Chapman',
-                date: '1869',
-                description: 'Oil on canvas, Frame: 3 5/8 x 38 3/4 x 81 5/16 in. (9.2 x 98.4 x 206.5 cm)',
-                link: 'https://archive.org/details/brooklynmuseum-o1604-the-appian-way',
-                image: 'https://archive.org/download/brooklynmuseum-o1604-the-appian-way/brooklynmuseum-o1604i000-79.87_SL1.jpg'
-            },
-            {
-                title: 'The Doge\'s Palace',
-                artist: 'Claude Monet',
-                date: '1908',
-                description: 'Oil on canvas, 32 x 39 in. (81.3 x 99.1cm)',
-                link: 'https://archive.org/details/brooklynmuseum-o4377-the-doges-palace-le-palais-ducal',
-                image: 'https://archive.org/download/brooklynmuseum-o4377-the-doges-palace-le-palais-ducal/brooklynmuseum-o4377i000-20.634_SL1.jpg'
-            }],
+            // search: city, buildings
+            architecture: [
+                {
+                    title: 'Reconstruction of Jerusalem and the Temple of Herod',
+                    artist: 'James Tissot',
+                    date: '1886-1894',
+                    description: 'Opaque watercolor over graphite on gray wove paper, Image: 8 1/4 x 17 1/16 in. (21 x 43.3 cm)',
+                    link: 'https://archive.org/details/brooklynmuseum-o13389-reconstruction-of-jerusalem',
+                    image: 'https://archive.org/download/brooklynmuseum-o13389-reconstruction-of-jerusalem/brooklynmuseum-o13389i000-00.159.6_PS1.jpg'
+                },
+                {
+                    title: 'Temples and Bathing Ghat at Benares',
+                    artist: 'Edwin Lord Weeks',
+                    date: 'ca. 1883-1885',
+                    description: 'Oil on canvas, 19 15/16 x 29 15/16 in. (50.6 x 76 cm)',
+                    link: 'https://archive.org/details/brooklynmuseum-o1578-temples-and-bathing-ghat-at-benares',
+                    image: 'https://archive.org/download/brooklynmuseum-o1578-temples-and-bathing-ghat-at-benares/brooklynmuseum-o1578i000-77.150.1_PS1.jpg'
+                },
+                {
+                    title: 'The Way the City is Built',
+                    artist: 'Charles Henry Miller',
+                    date: '1877',
+                    description: 'Watercolor with graphite pencil underdrawing on moderately textured, moderately thick, cream, wove paper (cold-pressed watercolor paper), 12 7/8 x 18 1/2 in. (32.7 x 47 cm)',
+                    link: 'https://archive.org/details/brooklynmuseum-o2821-the-way-the-city-is-built',
+                    image: 'https://archive.org/download/brooklynmuseum-o2821-the-way-the-city-is-built/brooklynmuseum-o2821i000-50.149.2_PS2.jpg'
+                },
+                {
+                    title: 'The Appian Way',
+                    artist: 'John Linton Chapman',
+                    date: '1869',
+                    description: 'Oil on canvas, Frame: 3 5/8 x 38 3/4 x 81 5/16 in. (9.2 x 98.4 x 206.5 cm)',
+                    link: 'https://archive.org/details/brooklynmuseum-o1604-the-appian-way',
+                    image: 'https://archive.org/download/brooklynmuseum-o1604-the-appian-way/brooklynmuseum-o1604i000-79.87_SL1.jpg'
+                },
+                {
+                    title: 'The Doge\'s Palace',
+                    artist: 'Claude Monet',
+                    date: '1908',
+                    description: 'Oil on canvas, 32 x 39 in. (81.3 x 99.1cm)',
+                    link: 'https://archive.org/details/brooklynmuseum-o4377-the-doges-palace-le-palais-ducal',
+                    image: 'https://archive.org/download/brooklynmuseum-o4377-the-doges-palace-le-palais-ducal/brooklynmuseum-o4377i000-20.634_SL1.jpg'
+                }
+            ],
 
             // search: flowers
             flowers: [
@@ -526,13 +531,14 @@
                     image: 'https://archive.org/download/brooklynmuseum-o474-flowers-in-a-vase-zinnias/brooklynmuseum-o474i000-39.53_SL1.jpg'
                 },
                 {
-                    title: 'Jesus Looking through a Lattice (Jésus regardant à travers le treillis)',
+                    title: 'Jesus Looking through a Lattice',
                     artist: 'James Tissot',
                     date: '1886-1894',
                     description: 'Opaque watercolor over graphite on gray wove paper, Image: 5 11/16 x 6 15/16 in. (14.4 x 17.6 cm)',
                     link: 'https://archive.org/details/brooklynmuseum-o4417-jesus-looking-through-a-lattice-jsus',
                     image: 'https://dn710608.ca.archive.org/0/items/brooklynmuseum-o4417-jesus-looking-through-a-lattice-jsus/brooklynmuseum-o4417i000-00.159.11_PS1.jpg'
-                }],
+                }
+            ],
 
             // search: forest
             forest: [
@@ -575,7 +581,8 @@
                     description: 'Oil on canvas, 35 1/2 x 47 1/8 in. (90.2 x 119.7 cm)',
                     link: 'https://archive.org/details/brooklynmuseum-o2769-autumn-oaks-forest-of-fontainebleau',
                     image: 'https://archive.org/download/brooklynmuseum-o2769-autumn-oaks-forest-of-fontainebleau/brooklynmuseum-o2769i000-05.87_bw.jpg'
-                }],
+                }
+            ],
 
             // search: sky
             sky: [
@@ -614,12 +621,13 @@
                 {
                     title: 'Sunrise on the Rondout Canal, Rosendale, N.Y.',
                     artist: 'William Rickarby Miller',
-                    date: ' July 22, 1887',
+                    date: 'July 22, 1887',
                     description: 'Pen, ink, wash and graphite on paper, Sheet: 10 13/16 x 15 in. (27.5 x 38.1 cm)',
                     link: 'https://archive.org/details/brooklynmuseum-o60130-sunrise-on-the-rondout-canal',
                     image: 'https://archive.org/download/brooklynmuseum-o60130-sunrise-on-the-rondout-canal/brooklynmuseum-o60130i000-47.7.1_bw_IMLS.jpg'
-                },]
-        }
+                }
+            ]
+        };
 
     </script>
 </body>
