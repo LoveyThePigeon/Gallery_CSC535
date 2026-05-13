@@ -41,29 +41,37 @@
             z-index: 20;
         }
 
-        #title {
+        #header {
             position: fixed;
             top: 28px;
             left: 50%;
             transform: translateX(-50%);
             max-width: 70%;
-            font-size: 2.8em;
-            line-height: 1.1;
-            margin: 0;
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
             z-index: 20;
         }
 
+        #title {
+            font-size: 2.8em;
+            line-height: 1.1;
+            margin: 0;
+        }
+
         #artist {
-            font-size: 1.6em;
+            font-size: 1.2em;
             line-height: 1.2;
             margin: 0;
-            color: rgba(255, 255, 255, 0.85);
+            color: rgba(255, 255, 255, 0.7);
         }
 
         #date {
-            font-size: 0.85em;
+            font-size: 0.8em;
             margin: 0;
-            color: rgba(255, 255, 255, 0.55);
+            color: rgba(255, 255, 255, 0.45);
             letter-spacing: 0.04em;
         }
 
@@ -187,11 +195,13 @@
     <div id="nav-left" class="nav-zone"><span class="nav-chevron">&#8249;</span></div>
     <div id="nav-right" class="nav-zone"><span class="nav-chevron">&#8250;</span></div>
 
-    <h1 id='title'></h1>
-
-    <div id="info-panel">
+    <div id="header">
+        <h1 id='title'></h1>
         <h2 id='artist'></h2>
         <h3 id='date'></h3>
+    </div>
+
+    <div id="info-panel">
         <h3 id='description'></h3>
         <h5 id='link'></h5>
     </div>
