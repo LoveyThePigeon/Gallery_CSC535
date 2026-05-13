@@ -22,71 +22,133 @@
         h3,
         h5 {
             color: white;
-            text-align: right;
+            text-align: center;
             font-family: 'Open Sans';
             font-weight: 100;
         }
 
-       #title {
-    position: fixed;
-    top: 20px;
-    right: 30px;
-    font-size: 3.2em;
-    width: 320px;
-    margin: 0;
-}
+        #info-panel {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 580px;
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            text-align: center;
+            z-index: 20;
+        }
 
-       #artist {
-    position: fixed;
-    top: 95px;
-    right: 30px;
-    font-size: 2em;
-    width: 320px;
-    margin: 0;
-}
+        #title {
+            position: fixed;
+            top: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 70%;
+            font-size: 2.8em;
+            line-height: 1.1;
+            margin: 0;
+            z-index: 20;
+        }
 
-       #date {
-    position: fixed;
-    top: 160px;
-    right: 30px;
-    margin: 0;
-}
+        #artist {
+            font-size: 1.6em;
+            line-height: 1.2;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.85);
+        }
 
+        #date {
+            font-size: 0.85em;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.55);
+            letter-spacing: 0.04em;
+        }
 
-       #description {
-    position: fixed;
-    top: 200px;
-    right: 30px;
-    width: 260px;
-    line-height: 1.5;
-    margin: 0;
-}
+        #description {
+            font-size: 0.82em;
+            line-height: 1.6;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 300;
+        }
 
-       #link {
-    position: fixed;
-    top: 320px;
-    right: 30px;
-    margin: 0;
-}
+        #link {
+            margin: 0;
+        }
 
         #link a {
-            color: rgba(255, 255, 255, 0.6);
+            color: rgba(255, 255, 255, 0.5);
             text-decoration: none;
-            font-size: 0.9em;
+            font-size: 0.82em;
+            letter-spacing: 0.04em;
         }
 
         #link a:hover {
             color: white;
         }
 
+        .nav-zone {
+            position: fixed;
+            top: 0;
+            height: 100vh;
+            width: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            user-select: none;
+            transition: background 0.3s ease;
+        }
+
+        #nav-left {
+            left: 0;
+            background: linear-gradient(to right, rgba(0,0,0,0.15), transparent);
+        }
+
+        #nav-right {
+            right: 0;
+            background: linear-gradient(to left, rgba(0,0,0,0.15), transparent);
+        }
+
+        .nav-chevron {
+            font-family: 'Open Sans';
+            font-size: 2.8em;
+            font-weight: 100;
+            color: rgba(255, 255, 255, 0.15);
+            line-height: 1;
+            transition: color 0.25s ease, transform 0.3s ease;
+        }
+
+        .nav-zone:hover .nav-chevron {
+            color: rgba(255, 255, 255, 0.65);
+            transform: scale(1.2);
+        }
+
+        .nav-zone:hover {
+            background: linear-gradient(to right, rgba(255,255,255,0.04), transparent);
+        }
+
+        #nav-right:hover {
+            background: linear-gradient(to left, rgba(255,255,255,0.04), transparent);
+        }
+
+        #info-panel {
+            z-index: 20;
+        }
+
         #controls {
             position: fixed;
-            left: 20px;
-            top: 50%;
-            transform: translateY(-50%);
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
             display: flex;
-            flex-direction: column;
-            gap: 4px;
+            flex-direction: row;
+            gap: 28px;
             font-family: 'Open Sans';
         }
 
@@ -95,37 +157,44 @@
         }
 
         #controls label {
-            padding: 6px 16px 6px 12px;
-            border-left: 2px solid transparent;
+            padding: 6px 2px 8px;
+            border-bottom: 2px solid transparent;
             cursor: pointer;
-            font-size: 0.82em;
-            letter-spacing: 0.08em;
+            font-size: 0.78em;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
             color: rgba(255, 255, 255, 0.35);
-            transform: translateX(0);
-            transition: color 0.22s ease, border-left-color 0.22s ease, transform 0.22s ease;
+            transform: translateY(0);
+            transition: color 0.22s ease, border-bottom-color 0.22s ease, transform 0.22s ease;
+            white-space: nowrap;
         }
 
         #controls label:hover {
             color: rgba(255, 255, 255, 0.8);
-            border-left-color: rgba(255, 255, 255, 0.5);
-            transform: translateX(6px);
+            border-bottom-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-3px);
         }
 
         #controls label:has(input:checked) {
             color: white;
-            border-left-color: white;
-            transform: translateX(6px);
+            border-bottom-color: white;
+            transform: translateY(-3px);
         }
     </style>
 </head>
 <body>
 
+    <div id="nav-left" class="nav-zone"><span class="nav-chevron">&#8249;</span></div>
+    <div id="nav-right" class="nav-zone"><span class="nav-chevron">&#8250;</span></div>
+
     <h1 id='title'></h1>
-    <h2 id='artist'></h2>
-    <h3 id='date'></h3>
-    <h3 id='description'></h3>
-    <h5 id='link'></h5>
+
+    <div id="info-panel">
+        <h2 id='artist'></h2>
+        <h3 id='date'></h3>
+        <h3 id='description'></h3>
+        <h5 id='link'></h5>
+    </div>
 
     <div id="controls">
         <label><input type="radio" name="gallery" value="animals" checked> Animals</label>
@@ -178,9 +247,12 @@
                     `<a href="${p.link}" target="_blank" rel="noopener noreferrer">View at museum &rarr;</a>`;
             }
 
+            let galleryMeshes = [];
+
             function buildGallery() {
                 currentIndex = 0;
-                startingPosition.rotation.x = 0;
+                startingPosition.rotation.y = 0;
+                galleryMeshes = [];
 
                 while (startingPosition.children.length > 0) {
                     startingPosition.remove(startingPosition.children[0]);
@@ -190,13 +262,14 @@
                 count = currentPaintings.length;
 
                 for (let i = 0; i < count; i++) {
+                    const baseAngle = (2 * Math.PI / count) * i;
                     const group = new THREE.Object3D();
-                    group.rotation.x = (2 * Math.PI / count) * i;
+                    group.rotation.y = baseAngle;
                     startingPosition.add(group);
 
                     const framing = new THREE.Mesh(
                         new THREE.BoxGeometry(5.3, 3.8, 0.09),
-                        new THREE.MeshStandardMaterial({ color: 0x613613 })
+                        new THREE.MeshStandardMaterial({ color: 0x613613, transparent: true })
                     );
                     framing.position.z = -5;
                     group.add(framing);
@@ -205,57 +278,18 @@
                     artwork.colorSpace = THREE.SRGBColorSpace;
                     const art = new THREE.Mesh(
                         new THREE.BoxGeometry(5, 3.5, 0.1),
-                        new THREE.MeshStandardMaterial({ map: artwork })
+                        new THREE.MeshStandardMaterial({ map: artwork, transparent: true })
                     );
                     art.position.z = -5;
                     group.add(art);
+
+                    galleryMeshes.push({ art, framing, baseAngle });
                 }
 
                 updateInfoPanel(0);
             }
 
             buildGallery();
-
-            // ==================== CREATING ARROWS ====================
-
-            function makeArrowTexture() {
-                const canvas = document.createElement("canvas");
-                canvas.width = 128;
-                canvas.height = 128;
-                const ctx = canvas.getContext("2d");
-                ctx.fillStyle = "white";
-                ctx.strokeStyle = "black";
-                ctx.lineWidth = 6;
-                ctx.beginPath();
-                ctx.moveTo(64, 20);
-                ctx.lineTo(20, 90);
-                ctx.lineTo(108, 90);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
-                return new THREE.CanvasTexture(canvas);
-            }
-
-            const upTexture = makeArrowTexture();
-            const downTexture = upTexture.clone();
-            downTexture.center.set(0.5, 0.5);
-            downTexture.rotation = Math.PI;
-            upTexture.colorSpace = THREE.SRGBColorSpace;
-            downTexture.colorSpace = THREE.SRGBColorSpace;
-
-            const topArrow = new THREE.Mesh(
-                new THREE.BoxGeometry(0.5, 0.5, 0.01),
-                new THREE.MeshStandardMaterial({ map: upTexture })
-            );
-            scene.add(topArrow);
-            topArrow.position.set(3.5, 1, -4);
-
-            const bottomArrow = new THREE.Mesh(
-                new THREE.BoxGeometry(0.5, 0.5, 0.01),
-                new THREE.MeshStandardMaterial({ map: downTexture })
-            );
-            scene.add(bottomArrow);
-            bottomArrow.position.set(3.5, -1, -4);
 
             // ==================== OTHER SETUP ====================
 
@@ -269,6 +303,14 @@
             scene.add(light.target);
 
             function animate() {
+                const TAU = 2 * Math.PI;
+                for (const { art, framing, baseAngle } of galleryMeshes) {
+                    let angle = ((baseAngle + startingPosition.rotation.y) % TAU + TAU) % TAU;
+                    if (angle > Math.PI) angle -= TAU;
+                    const opacity = Math.max(0.18, Math.cos(angle / 2) ** 3);
+                    art.material.opacity = opacity;
+                    framing.material.opacity = opacity;
+                }
                 renderer.render(scene, camera);
                 TWEEN.update();
             }
@@ -285,10 +327,10 @@
                 if (isSpinning) return;
                 isSpinning = true;
 
-                const changeInX = aim * (2 * Math.PI / count);
+                const changeInY = aim * (2 * Math.PI / count);
 
                 new TWEEN.Tween(startingPosition.rotation)
-                    .to({ x: startingPosition.rotation.x + changeInX }, 1300)
+                    .to({ y: startingPosition.rotation.y + changeInY }, 1300)
                     .easing(TWEEN.Easing.Back.InOut)
                     .onComplete(() => {
                         isSpinning = false;
@@ -302,23 +344,19 @@
                     .start();
             }
 
-            const raycaster = new THREE.Raycaster();
-            const mouse = new THREE.Vector2();
-
             let isDragging = false;
             let hasDragged = false;
-            let dragStartY = 0;
+            let dragStartX = 0;
             let dragStartRotation = 0;
-            let hoveredArrow = null;
 
             function snapToNearest() {
                 const slotAngle = 2 * Math.PI / count;
-                const nearestSlot = Math.round(startingPosition.rotation.x / slotAngle);
+                const nearestSlot = Math.round(startingPosition.rotation.y / slotAngle);
                 const targetRot = nearestSlot * slotAngle;
                 const newIndex = ((-nearestSlot % count) + count) % count;
                 isSpinning = true;
                 new TWEEN.Tween(startingPosition.rotation)
-                    .to({ x: targetRot }, 400)
+                    .to({ y: targetRot }, 400)
                     .easing(TWEEN.Easing.Quadratic.Out)
                     .onComplete(() => {
                         isSpinning = false;
@@ -331,63 +369,44 @@
             window.addEventListener('mousedown', (e) => {
                 isDragging = true;
                 hasDragged = false;
-                dragStartY = e.clientY;
-                dragStartRotation = startingPosition.rotation.x;
+                dragStartX = e.clientX;
+                dragStartRotation = startingPosition.rotation.y;
                 document.body.style.cursor = 'grabbing';
             });
 
             window.addEventListener('mousemove', (e) => {
-                if (isDragging) {
-                    const deltaY = e.clientY - dragStartY;
-                    if (Math.abs(deltaY) > 5) {
-                        hasDragged = true;
-                        TWEEN.removeAll();
-                        isSpinning = false;
-                    }
-                    if (hasDragged) {
-                        const sensitivity = (2 * Math.PI / count) / (window.innerHeight * 0.5);
-                        startingPosition.rotation.x = dragStartRotation - deltaY * sensitivity;
-                    }
-                    return;
+                if (!isDragging) return;
+                const deltaX = e.clientX - dragStartX;
+                if (Math.abs(deltaX) > 5) {
+                    hasDragged = true;
+                    TWEEN.removeAll();
+                    isSpinning = false;
                 }
-                // Arrow hover detection
-                mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
-                mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
-                raycaster.setFromCamera(mouse, camera);
-                const intersects = raycaster.intersectObjects([topArrow, bottomArrow]);
-                const newHovered = intersects.length > 0 ? intersects[0].object : null;
-                if (newHovered !== hoveredArrow) {
-                    if (hoveredArrow) hoveredArrow.scale.set(1, 1, 1);
-                    if (newHovered) newHovered.scale.set(1.3, 1.3, 1);
-                    hoveredArrow = newHovered;
+                if (hasDragged) {
+                    const sensitivity = (2 * Math.PI / count) / (window.innerWidth * 0.5);
+                    startingPosition.rotation.y = dragStartRotation - deltaX * sensitivity;
                 }
-                document.body.style.cursor = newHovered ? 'pointer' : 'default';
             });
 
-            window.addEventListener('mouseup', (e) => {
+            window.addEventListener('mouseup', () => {
                 if (!isDragging) return;
                 isDragging = false;
-                document.body.style.cursor = hoveredArrow ? 'pointer' : 'default';
-                if (hasDragged) {
-                    snapToNearest();
-                } else {
-                    mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
-                    mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
-                    raycaster.setFromCamera(mouse, camera);
-                    const intersects = raycaster.intersectObjects([topArrow, bottomArrow]);
-                    if (intersects.length > 0) {
-                        const clicked = intersects[0].object;
-                        if (clicked === topArrow) rotate(-1);
-                        if (clicked === bottomArrow) rotate(+1);
-                    }
-                }
+                document.body.style.cursor = 'default';
+                if (hasDragged) snapToNearest();
             });
 
             window.addEventListener('mouseleave', () => {
                 if (isDragging && hasDragged) snapToNearest();
                 isDragging = false;
                 document.body.style.cursor = 'default';
-                if (hoveredArrow) { hoveredArrow.scale.set(1, 1, 1); hoveredArrow = null; }
+            });
+
+            document.getElementById('nav-left').addEventListener('click', () => {
+                if (!hasDragged) rotate(-1);
+            });
+
+            document.getElementById('nav-right').addEventListener('click', () => {
+                if (!hasDragged) rotate(+1);
             });
 
             document.querySelectorAll('input[name="gallery"]').forEach(radio => {
